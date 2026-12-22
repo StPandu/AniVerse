@@ -1,4 +1,3 @@
-idk
 # AniVerse
 
 A full-stack anime discovery and tracking app with **AniVerse Universe**, an interactive map showing how the seasons, films and spin-offs in a franchise connect.
