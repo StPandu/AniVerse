@@ -1,0 +1,195 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum WatchStatus {
+  WATCHING
+  COMPLETED
+  ON_HOLD
+  DROPPED
+  PLAN_TO_WATCH
+}
+
+enum Theme {
+  DARK
+  LIGHT
+}
+
+enum RelationshipType {
+  MAIN
+  SEQUEL
+  PREQUEL
+  MOVIE
+  SPIN_OFF
+  OVA_SPECIAL
+  ALTERNATIVE
+}
+
+model User {
+  id              String    @id @default(cuid())
+  username        String    @unique
+  email           String    @unique
+  passwordHash    String
+  avatar          String?
+  biography       String?
+  emailVerifiedAt DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  sessions     Session[]
+  tokens       AuthToken[]
+  list         UserAnimeList[]
+  reviews      Review[]
+  favourites   Favourite[]
+  preferences  UserPreferences?
+}
+
+// Server-side session. Only a SHA-256 hash of the cookie value is stored.
+model Session {
+  id         String   @id @default(cuid())
+  tokenHash  String   @unique
+  csrfToken  String
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  userAgent  String?
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+enum TokenPurpose {
+  EMAIL_VERIFY
+  PASSWORD_RESET
+}
+
+// One-time tokens. Only a SHA-256 hash is stored; usedAt invalidates after use.
+model AuthToken {
+  id        String       @id @default(cuid())
+  tokenHash String       @unique
+  purpose   TokenPurpose
+  userId    String
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime     @default(now())
+
+  @@index([userId, purpose])
+}
+
+model Anime {
+  id               Int      @id @default(autoincrement())
+  malId            Int      @unique
+  title            String
+  synopsis         String?
+  imageUrl         String?
+  releaseYear      Int?
+  episodeCount     Int?
+  type             String?
+  status           String?
+  externalMetadata Json?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  listEntries UserAnimeList[]
+  reviews     Review[]
+  favourites  Favourite[]
+}
+
+model UserAnimeList {
+  id             String      @id @default(cuid())
+  userId         String
+  user           User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  animeId        Int
+  anime          Anime       @relation(fields: [animeId], references: [id], onDelete: Cascade)
+  watchingStatus WatchStatus @default(PLAN_TO_WATCH)
+  watchedEpisodes Int        @default(0)
+  personalRating Int?
+  startDate      DateTime?
+  completionDate DateTime?
+  notes          String?
+  updatedAt      DateTime    @updatedAt
+  createdAt      DateTime    @default(now())
+
+  @@unique([userId, animeId])
+  @@index([userId, watchingStatus])
+}
+
+// One review per user per anime (editable, no history).
+model Review {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  animeId    Int
+  anime      Anime    @relation(fields: [animeId], references: [id], onDelete: Cascade)
+  rating     Int
+  reviewText String
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@unique([userId, animeId])
+  @@index([animeId, createdAt])
+}
+
+model Favourite {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  animeId   Int
+  anime     Anime    @relation(fields: [animeId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, animeId])
+}
+
+model AnimeFranchise {
+  id            Int    @id @default(autoincrement())
+  slug          String @unique
+  name          String
+  description   String?
+  imageUrl      String?
+  relationships FranchiseRelationship[]
+}
+
+// Manually curated dataset (see server/prisma/franchises.ts); MAL ids are stored
+// directly because entries need not be cached in the Anime table.
+model FranchiseRelationship {
+  id               Int              @id @default(autoincrement())
+  franchiseId      Int
+  franchise        AnimeFranchise   @relation(fields: [franchiseId], references: [id], onDelete: Cascade)
+  sourceMalId      Int
+  targetMalId      Int
+  relationshipType RelationshipType
+  explanation      String?
+
+  @@index([franchiseId])
+}
+
+model FranchiseEntry {
+  id             Int    @id @default(autoincrement())
+  franchiseId    Int
+  malId          Int
+  title          String
+  entryType      RelationshipType
+  releaseOrder   Int
+  chronoOrder    Int
+  recommendedOrder Int
+  note           String?
+
+  @@unique([franchiseId, malId])
+}
+
+model UserPreferences {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  theme           Theme    @default(DARK)
+  preferredGenres String[]
+  otherPreferences Json?
+}
