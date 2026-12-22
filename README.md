@@ -4,6 +4,21 @@ A full-stack anime discovery and tracking app with **AniVerse Universe**, an int
 
 ![React](https://img.shields.io/badge/React-19-61dafb) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6) ![Express](https://img.shields.io/badge/Express-5-000000) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Prisma_6-336791)
 
+## Screenshots
+
+### Home
+![Home page with trending and top rated carousels]<img width="1845" height="945" alt="Screenshot 2026-12-22 024420" src="https://github.com/user-attachments/assets/8f5ab752-31ad-44e6-8d8f-3bce56d9fc89" />
+<img width="1853" height="949" alt="Screenshot 2026-12-22 024338" src="https://github.com/user-attachments/assets/c43225cd-efda-4083-a38c-63946a32dd78" />
+
+### AniVerse Universe
+
+![Franchise map for Attack on Titan]<img width="1848" height="945" alt="universe" src="https://github.com/user-attachments/assets/7856846c-0502-4785-b4e8-5bf9ba2913d0" />
+
+### Catalogue search
+![Anime catalogue showing search results]<img width="1845" height="945" alt="Screenshot 2026-12-22 024420" src="https://github.com/user-attachments/assets/23ac7e06-f653-4017-9ad6-967f552d2f52" />
+
+
+
 ## Features
 
 - **Discover:** featured anime, curated carousels, genre browsing and a "Surprise me" pick
