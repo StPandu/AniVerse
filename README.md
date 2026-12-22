@@ -6,7 +6,20 @@ A full-stack anime discovery and tracking app with **AniVerse Universe**, an int
 
 ## 📸 Screenshots
 
-Screenshots and previews of the application will be added here.
+### Home
+<img width="1843" height="894" alt="homepage" src="https://github.com/user-attachments/assets/949f90f7-0142-4a1c-a01a-37327f3b25f7" />
+
+
+<img width="1853" height="949" alt="Screenshot 2026-12-22 024338" src="https://github.com/user-attachments/assets/fbcfa987-5253-46c7-b525-316db67729e7" />
+
+
+### AniVerse Universe
+<img width="1848" height="945" alt="universe" src="https://github.com/user-attachments/assets/e503edc3-6692-4d57-99ab-b5afe0f32cd6" />
+
+
+### Catalogue search
+<img width="1845" height="945" alt="Screenshot 2026-12-22 024420" src="https://github.com/user-attachments/assets/daff93f1-0e14-419c-a342-88ab982c7431" />
+
 
 ## ✨ Features
 
