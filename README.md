@@ -1,119 +1,194 @@
-# AniVerse
+# 🌌 AniVerse
 
-A full-stack anime discovery and tracking app with **AniVerse Universe**, an interactive map showing how the seasons, films and spin-offs in a franchise connect.
+A full-stack anime discovery and tracking web application developed using **React, TypeScript, Node.js and PostgreSQL**.
 
-![React](https://img.shields.io/badge/React-19-61dafb) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6) ![Express](https://img.shields.io/badge/Express-5-000000) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Prisma_6-336791)
+AniVerse allows users to discover anime, track their watching progress, write reviews and explore how different seasons, movies and spin-offs connect through **AniVerse Universe**, an interactive franchise map.
 
-## Features
+## 🎮 Access the Application
 
-- **Discover:** featured anime, curated carousels, genre browsing and a "Surprise me" pick
-- **Catalogue:** title search, filters and sorting, with filter state kept in the URL
-- **My List:** five watch statuses, episode progress, ratings, dates and private notes
-- **Reviews and favourites:** one editable review per user per anime, kept separate from MyAnimeList scores
-- **Profile:** statistics calculated from your own database records
-- **AniVerse Universe:** zoomable franchise maps with release, chronological and recommended viewing orders, plus a list view on mobile
-- **Accounts:** registration, email verification, login and password reset
-- **UI:** dark and light themes with a circular wipe transition, responsive layout, reduced-motion support
+AniVerse is a web application that can be run locally.
 
-## Tech stack
+Follow the setup instructions below to install and run the project on your machine.
 
-| Layer | Tools |
+## ✨ Features
+
+- 🔍 **Anime Discovery** – Explore featured anime, curated collections, genres and random anime recommendations.
+- 📚 **Anime Catalogue** – Search, filter and sort anime titles.
+- 📺 **Watchlist Tracking** – Track anime using five watch statuses, update episode progress and add ratings, dates and private notes.
+- ⭐ **Reviews & Favourites** – Write and edit personal anime reviews and save favourite titles.
+- 👤 **User Profiles** – View personal statistics based on your anime activity and database records.
+- 🌌 **AniVerse Universe** – Explore interactive franchise maps showing connections between seasons, movies and spin-offs, with release, chronological and recommended viewing orders.
+- 🔐 **User Accounts** – Register, verify email addresses, log in and reset passwords.
+- 🎨 **Modern UI** – Responsive interface with dark and light themes, animated transitions and reduced-motion support.
+
+## 🛠️ Technologies
+
+| Technology | Purpose |
 |---|---|
-| Front end | React, TypeScript, Vite, Tailwind CSS, TanStack Query, React Router, Framer Motion, React Flow |
-| Back end | Node.js, Express, TypeScript, Zod |
-| Database | PostgreSQL, Prisma |
-| Data | [MyAnimeList API v2](https://myanimelist.net/apiconfig/references/api/v2) |
+| React 19 | Front-end user interface |
+| TypeScript | Type-safe application development |
+| Vite | Development server and build tool |
+| Tailwind CSS | Styling and responsive design |
+| Node.js & Express 5 | Back-end API and server |
+| PostgreSQL | Database management |
+| Prisma 6 | Database ORM and migrations |
+| TanStack Query | Server-state management |
+| React Router | Client-side navigation |
+| Framer Motion | Animations and transitions |
+| React Flow | Interactive franchise maps |
+| MyAnimeList API v2 | Anime information and data |
 
-## Getting started
+## ⚙️ Running the Project
 
-**You need:** Node.js 20+ and a PostgreSQL database (local, or hosted such as [Neon](https://neon.tech)).
+To install and run AniVerse locally:
 
-```bash
-git clone https://github.com/YOUR_USERNAME/aniverse.git
-cd aniverse
-npm install
-cp .env.example server/.env          # Windows: copy .env.example server\.env
-```
+**Requirements:**
+- Node.js 20 or later
+- PostgreSQL database (local or hosted, such as Neon)
 
-Set `DATABASE_URL` in `server/.env`, then run:
+1. Clone the repository:
 
-```bash
-npm run prisma:generate -w server    # builds the database client
-npm run prisma:deploy -w server      # creates the tables
-npm run db:seed                      # loads the franchise data
-npm run dev
-```
+   ```bash
+   git clone https://github.com/StPandu/aniverse.git
+   ```
 
-Open <http://localhost:5173>. The API runs on port 4000.
+2. Navigate into the project folder:
 
-### MyAnimeList Client ID
+   ```bash
+   cd aniverse
+   ```
 
-1. Sign in at [myanimelist.net/apiconfig](https://myanimelist.net/apiconfig) and create an app.
-2. Add the Client ID to `server/.env` as `MAL_CLIENT_ID=...`.
-3. Restart the dev server.
+3. Install dependencies:
 
-Without a Client ID the app runs on a small offline sample (no scores or artwork) and says so in a banner.
+   ```bash
+   npm install
+   ```
 
-### Email
+4. Create the environment file:
 
-With `SMTP_HOST` empty in development, verification and password reset links are printed in the server terminal.
+   ```bash
+   cp .env.example server/.env
+   ```
 
-## Project structure
+   On Windows:
 
-```
-client/                 React app
-  src/pages/            one file per route
-  src/components/       shared UI and animations
-  src/context/          auth, theme, notifications
-server/
-  src/routes/           API endpoints and validation
-  src/middleware/       sessions and CSRF
-  src/mal/              MyAnimeList client, caching, fallback
-  src/franchises/       curated franchise data
-  prisma/               schema, migrations, seed
-```
+   ```cmd
+   copy .env.example server\.env
+   ```
 
-## Design decisions
+5. Configure `DATABASE_URL` in `server/.env`.
 
-**The browser never calls MyAnimeList directly.** The server proxies requests, so the Client ID stays private and responses can be cached and throttled.
+6. Generate the Prisma client and create the database tables:
 
-**API limitations are handled openly.** MyAnimeList search has no genre, year or type filters, so the server filters the page of results it fetched, and the UI tells the user.
+   ```bash
+   npm run prisma:generate -w server
+   npm run prisma:deploy -w server
+   ```
 
-**Franchise data is curated by hand.** MyAnimeList lists related titles but no viewing orders. Orders and relationships live in `server/src/franchises/data.ts`; the "recommended" order is editorial. Current franchises: Naruto, Attack on Titan and Fullmetal Alchemist.
+7. Seed the database with franchise data:
 
-**Derived data is labelled.** "Hidden gems" (score of 8 or higher, popularity rank above 500) is calculated by AniVerse, not supplied by MyAnimeList.
+   ```bash
+   npm run db:seed
+   ```
 
-## Security
+8. Start the development server:
 
-- Passwords hashed with Argon2id
-- Server-side sessions in HTTP-only, SameSite cookies; only a hash of the session token is stored
-- CSRF token required on authenticated writes, plus a CORS allow-list
-- Rate limiting on authentication endpoints
-- Single-use, expiring tokens for email verification and password reset
-- Every private query is scoped to the logged-in user
-- Zod input validation, Prisma parameterised queries and Helmet security headers
+   ```bash
+   npm run dev
+   ```
 
-## Testing
+9. Open the application in your browser:
+
+   **http://localhost:5173**
+
+The API server runs on port 4000.
+
+### 🔑 MyAnimeList API Setup
+
+AniVerse uses the MyAnimeList API v2 to retrieve anime information.
+
+1. Sign in at [MyAnimeList API Configuration](https://myanimelist.net/apiconfig).
+2. Create a new application.
+3. Copy your Client ID.
+4. Add it to `server/.env`:
+
+   ```env
+   MAL_CLIENT_ID=your_client_id
+   ```
+
+5. Restart the development server.
+
+Without an API Client ID, AniVerse runs using a small offline sample dataset without external scores or artwork. A banner informs users when this fallback is active.
+
+### 📧 Email Configuration
+
+During development, if `SMTP_HOST` is left empty, email verification and password reset links are printed in the server terminal instead of being sent by email.
+
+## 🧩 Development
+
+This project was developed as a full-stack web development project, using React, TypeScript, Node.js, Express and PostgreSQL.
+
+It explores anime data integration, user authentication, database management, personal watchlist tracking and interactive data visualisation.
+
+A key feature is **AniVerse Universe**, which provides an interactive way to understand how different entries in an anime franchise connect and in what order they can be watched.
+
+Franchise relationships and recommended viewing orders are manually curated because MyAnimeList does not provide complete viewing-order information.
+
+## 📸 Screenshots
+
+Screenshots and previews of the application will be added here.
+
+## 🧪 Testing
+
+Run the server test suite using:
 
 ```bash
 npm test -w server
 ```
 
-Unit tests cover validation, episode progress limits, token handling, MyAnimeList data mapping and franchise data integrity. Manual test steps are in [TESTING.md](TESTING.md).
+Unit tests cover input validation, episode progress limits, authentication tokens, MyAnimeList data mapping and franchise data integrity.
 
-## Deployment
+Additional manual testing instructions are available in [TESTING.md](TESTING.md).
 
-1. **Database:** provision PostgreSQL and set `DATABASE_URL`.
-2. **Server:** `npm ci`, `npm run prisma:generate -w server`, `npm run build -w server`, `npm run prisma:deploy -w server`, `npm run db:seed`, then `npm start -w server`. Set `NODE_ENV=production`, `CLIENT_ORIGIN`, `MAL_CLIENT_ID` and the SMTP variables.
-3. **Client:** `npm run build -w client`, publish `client/dist`, forward `/api/*` to the server, and add a fallback to `index.html`. Serve both over HTTPS.
+## 🔒 Security
 
-## Roadmap
+AniVerse includes several security measures:
 
-- API integration and end-to-end tests
-- A real notification system (the bell is currently a placeholder)
-- Optional MyAnimeList account linking
-- More franchises
+- Passwords hashed using Argon2id.
+- Server-side sessions using HTTP-only, SameSite cookies.
+- Session tokens stored as hashes.
+- CSRF protection for authenticated write requests.
+- Rate limiting on authentication endpoints.
+- Single-use, expiring email verification and password reset tokens.
+- User-specific database queries to protect private information.
+- Zod input validation and Helmet security headers.
 
-## Credits
+## 📦 Deployment
 
-Anime data from [MyAnimeList](https://myanimelist.net). AniVerse is not affiliated with or endorsed by MyAnimeList.
+AniVerse can be deployed using a PostgreSQL database, a Node.js server and a static front-end hosting service.
+
+The production setup requires:
+
+- A configured PostgreSQL database.
+- A deployed Express API server.
+- A built React front end.
+- HTTPS configuration and appropriate environment variables.
+
+The front end and API should be configured to communicate through the production server.
+
+## 🚀 Future Improvements
+
+- API integration and end-to-end testing.
+- A fully functional notification system.
+- Optional MyAnimeList account linking.
+- Additional anime franchises and viewing maps.
+
+## 👨‍💻 Author
+
+Made by Pandu :)
+
+Anime data provided by [MyAnimeList](https://myanimelist.net).
+
+AniVerse is an independent project and is not affiliated with or endorsed by MyAnimeList.
+
+Thanks for checking out AniVerse!
