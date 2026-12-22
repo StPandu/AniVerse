@@ -10,14 +10,13 @@ A full-stack anime discovery and tracking app with **AniVerse Universe**, an int
 
 <img width="1853" height="949" alt="Screenshot 2026-12-22 024338" src="https://github.com/user-attachments/assets/db9324d7-e622-40e7-95e1-37425d283a53" />
 
-
 ### AniVerse Universe
 
-(<img width="1848" height="945" alt="universe" src="https://github.com/user-attachments/assets/7856846c-0502-4785-b4e8-5bf9ba2913d0" />)
+<img width="1848" height="945" alt="universe" src="https://github.com/user-attachments/assets/7856846c-0502-4785-b4e8-5bf9ba2913d0" />
 
 ### Catalogue search
 
-(<img width="1845" height="945" alt="Screenshot 2026-12-22 024420" src="https://github.com/user-attachments/assets/23ac7e06-f653-4017-9ad6-967f552d2f52" />)
+<img width="1845" height="945" alt="Screenshot 2026-12-22 024420" src="https://github.com/user-attachments/assets/23ac7e06-f653-4017-9ad6-967f552d2f52" />
 
 ## Features
 
