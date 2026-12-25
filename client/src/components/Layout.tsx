@@ -18,11 +18,7 @@ const NAV = [
 function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2 font-extrabold tracking-tight text-lg" aria-label="AniVerse home">
-      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden>
-        <circle cx="16" cy="16" r="15" fill="var(--brand-main)" />
-        <circle cx="16" cy="16" r="9" fill="none" stroke="var(--brand-accent)" strokeWidth="2" opacity="0.9" />
-        <circle cx="16" cy="16" r="3.2" fill="var(--brand-accent)" />
-      </svg>
+      <img src="/logo.png" alt="" width={40} height={40} className="size-10" />
       <span>Ani<span className="text-main">Verse</span></span>
     </Link>
   );

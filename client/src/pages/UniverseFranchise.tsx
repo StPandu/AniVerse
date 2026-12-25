@@ -9,7 +9,7 @@ import { Poster } from '../components/AnimeCard';
 
 type Rel = 'MAIN' | 'SEQUEL' | 'PREQUEL' | 'MOVIE' | 'SPIN_OFF' | 'OVA_SPECIAL' | 'ALTERNATIVE';
 type Order = 'release' | 'chronological' | 'recommended';
-interface Entry { malId: number; title: string; image: string | null; year: number | null; mediaType: string | null; relationship: Rel; order: Record<Order, number>; note: string | null; metadataSource: string }
+interface Entry { malId: number; pageId: number | null; title: string; image: string | null; year: number | null; mediaType: string | null; relationship: Rel; order: Record<Order, number>; note: string | null; metadataSource: string }
 interface Resp {
   franchise: { slug: string; name: string; description: string | null }; entries: Entry[];
   edges: Array<{ from: number; to: number; type: Rel; explanation: string | null }>;
@@ -122,8 +122,8 @@ function Map({ data }: { data: Resp }) {
             <p className="mt-1 text-xs text-muted">Position: release #{current.order.release} · chronological #{current.order.chronological} · recommended #{current.order.recommended}</p>
             {current.note && <p className="mt-2 text-sm">{current.note}</p>}
             {edgeInfo.length > 0 && <div className="mt-3"><p className="text-xs font-semibold uppercase tracking-wide text-muted">Connections</p><ul className="mt-1 space-y-1 text-sm">{edgeInfo.map((e) => <li key={`${e.from}-${e.to}`}><button className="text-left text-link underline" onClick={() => setSelected(e.from === current.malId ? e.to : e.from)}>{e.from === current.malId ? `→ ${titleOf(e.to)}` : `← ${titleOf(e.from)}`}</button> <span className="text-muted">({REL[e.type].label}){e.explanation ? `: ${e.explanation}` : ''}</span></li>)}</ul></div>}
-            <button className="btn btn-primary mt-4 w-full" onClick={() => nav(`/anime/${current.malId}`)}>Open anime page</button>
-            {current.metadataSource === 'unavailable' && <p className="mt-2 text-xs text-warning">Artwork and details couldn't be loaded from MyAnimeList.</p>}
+            <button className="btn btn-primary mt-4 w-full" disabled={!current.pageId} onClick={() => nav(`/anime/${current.pageId}`)}>Open anime page</button>
+            {current.metadataSource === 'unavailable' && <p className="mt-2 text-xs text-warning">This entry couldn't be confirmed on MyAnimeList, so no artwork or page is linked.</p>}
           </div>
         ) : (
           <div className="text-sm text-muted"><p className="font-semibold text-text">Select an entry</p><p className="mt-1">Click a node on the map (or tap an item in the list) to see how it connects to the rest of the franchise.</p></div>

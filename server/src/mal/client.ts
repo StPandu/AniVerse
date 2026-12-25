@@ -5,11 +5,11 @@ import { FALLBACK_ANIME } from './fallback.js';
 const BASE = 'https://api.myanimelist.net/v2';
 
 /** Fields requested for list views / cards. Only fields documented by the MAL v2 API. */
-export const LIST_FIELDS = 'id,title,main_picture,start_date,mean,rank,popularity,num_episodes,media_type,status,genres,start_season,synopsis';
+export const LIST_FIELDS = 'id,title,alternative_titles,main_picture,start_date,mean,rank,popularity,num_episodes,media_type,status,genres,start_season,synopsis';
 /** Fields for the detail page. related_anime and recommendations are only valid on the details endpoint. */
 export const DETAIL_FIELDS =
   LIST_FIELDS +
-  ',alternative_titles,end_date,studios,source,background,pictures,related_anime,recommendations,num_list_users,num_scoring_users,average_episode_duration,rating';
+  ',end_date,studios,source,background,pictures,related_anime,recommendations,num_list_users,num_scoring_users,average_episode_duration,rating';
 
 export type DataSource = 'mal' | 'fallback';
 export type MalResult<T> = { data: T; source: DataSource; cached: boolean; stale?: boolean; notice?: string };

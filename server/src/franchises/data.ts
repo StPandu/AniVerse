@@ -1,3 +1,4 @@
+import { MORE_FRANCHISES } from './more.js';
 /**
  * HAND-CURATED FRANCHISE DATASET (the "locally maintained relationship dataset" required
  * by the spec). MyAnimeList's API exposes `related_anime` on each title, but it does not
@@ -31,7 +32,7 @@ export interface SeedFranchise {
   edges: SeedEdge[];
 }
 
-export const FRANCHISES: SeedFranchise[] = [
+const CORE: SeedFranchise[] = [
   {
     slug: 'naruto',
     name: 'Naruto',
@@ -94,7 +95,7 @@ export const FRANCHISES: SeedFranchise[] = [
     entries: [
       { malId: 5114, title: 'Fullmetal Alchemist: Brotherhood', type: 'MAIN', release: 3, chrono: 1, recommended: 1 },
       { malId: 6421, title: 'Fullmetal Alchemist: The Sacred Star of Milos', type: 'MOVIE', release: 4, chrono: 2, recommended: 2, note: 'Side story set during Brotherhood.' },
-      { malId: 121, title: 'Fullmetal Alchemist (2003)', type: 'ALTERNATIVE', release: 1, chrono: 3, recommended: 3, note: 'Alternative adaptation with an original storyline.' },
+      { malId: 121, title: 'Fullmetal Alchemist', type: 'ALTERNATIVE', release: 1, chrono: 3, recommended: 3, note: 'Alternative adaptation with an original storyline.' },
       { malId: 430, title: 'Fullmetal Alchemist: The Conqueror of Shamballa', type: 'ALTERNATIVE', release: 2, chrono: 4, recommended: 4, note: 'Film continuing the 2003 series.' },
     ],
     edges: [
@@ -104,3 +105,5 @@ export const FRANCHISES: SeedFranchise[] = [
     ],
   },
 ];
+
+export const FRANCHISES: SeedFranchise[] = [...CORE, ...MORE_FRANCHISES];

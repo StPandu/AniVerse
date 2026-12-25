@@ -3,6 +3,8 @@ import { prisma } from '../db.js';
 import { mal } from '../mal/client.js';
 import { toCard } from '../mal/normalize.js';
 import { FRANCHISES } from '../franchises/data.js';
+import { titleMatches } from '../franchises/match.js';
+import { resolveEntry } from '../franchises/resolve.js';
 
 export const franchiseRouter = Router();
 
@@ -22,7 +24,15 @@ franchiseRouter.get('/', async (req, res) => {
 franchiseRouter.get('/by-anime/:malId', async (req, res) => {
   const malId = Number(req.params.malId);
   if (!Number.isInteger(malId)) return res.status(400).json({ error: 'Invalid id.' });
-  const entry = await prisma.franchiseEntry.findFirst({ where: { malId } });
+  // Match on the anime's real title, so a wrong curated id cannot attach a universe to an unrelated show.
+  let node: Record<string, any>;
+  try {
+    node = (await mal.details(malId)).data;
+  } catch {
+    return res.json({ franchise: null });
+  }
+  const all = await prisma.franchiseEntry.findMany({ select: { franchiseId: true, title: true } });
+  const entry = all.find((e) => titleMatches(node, e.title));
   if (!entry) return res.json({ franchise: null });
   const f = await prisma.animeFranchise.findUnique({ where: { id: entry.franchiseId } });
   res.json({ franchise: f ? { slug: f.slug, name: f.name } : null });
@@ -37,17 +47,11 @@ franchiseRouter.get('/:slug', async (req, res) => {
   // and never breaks the map: the node simply renders without a thumbnail.
   const enriched = await Promise.all(
     entries.map(async (e) => {
-      let card: ReturnType<typeof toCard> | null = null;
-      let source: 'mal' | 'fallback' | 'unavailable' = 'unavailable';
-      try {
-        const r = await mal.details(e.malId);
-        card = toCard(r.data);
-        source = r.source;
-      } catch {
-        /* leave unavailable */
-      }
+      const found = await resolveEntry(e.malId, e.title);
+      const card = found ? toCard(found.node) : null;
+      const source = found?.source ?? 'unavailable';
       return {
-        malId: e.malId, title: card?.title ?? e.title, curatedTitle: e.title, image: card?.image ?? null,
+        malId: e.malId, pageId: card?.malId ?? null, title: card?.title ?? e.title, curatedTitle: e.title, image: card?.image ?? null,
         year: card?.year ?? null, mediaType: card?.type ?? null, relationship: e.entryType,
         order: { release: e.releaseOrder, chronological: e.chronoOrder, recommended: e.recommendedOrder },
         note: e.note, metadataSource: source,
